@@ -1,0 +1,20 @@
+class Solution:
+    def leastInterval(self, tasks: List[str], n: int) -> int:
+        count=Counter(tasks)
+        max_heap=[cnt for cnt in count.values()]
+        heapq.heapify_max(max_heap)
+        time=0
+        queue=deque()
+
+        while max_heap or queue:
+            time+=1
+            if max_heap:
+                cnt=heapq.heappop_max(max_heap)-1
+                if cnt !=0:
+                    queue.append([cnt,time+n])
+            if queue and queue[0][1]==time:
+                heapq.heappush_max(max_heap,queue.popleft()[0])
+        return time
+
+            
+
